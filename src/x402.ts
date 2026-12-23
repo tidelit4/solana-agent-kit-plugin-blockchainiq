@@ -258,11 +258,18 @@ export class BiqX402Client {
   }
 
   private async send(url: URL, headers: Record<string, string>): Promise<Response> {
+    // A ref'd timer, not AbortSignal.timeout(): that one is unref'd, so a request stalled before any
+    // socket exists (or a custom fetch) could let the event loop exit with the promise still pending.
+    const controller = new AbortController();
+    const timer = setTimeout(
+      () => controller.abort(new DOMException("request timed out", "TimeoutError")),
+      this.timeoutMs,
+    );
     try {
       return await this.fetchImpl(url, {
         method: "GET",
         headers: { Accept: "application/json", ...headers },
-        signal: AbortSignal.timeout(this.timeoutMs),
+        signal: controller.signal,
       });
     } catch (e) {
       const name = (e as Error)?.name;
@@ -270,6 +277,8 @@ export class BiqX402Client {
         throw new BiqError("TIMEOUT", `request to ${url.pathname} timed out after ${this.timeoutMs} ms`);
       }
       throw new BiqError("NETWORK_ERROR", `request to ${url.pathname} failed: ${(e as Error)?.message ?? e}`);
+    } finally {
+      clearTimeout(timer);
     }
   }
 
