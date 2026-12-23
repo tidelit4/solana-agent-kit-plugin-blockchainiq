@@ -1,0 +1,63 @@
+{
+  "name": "solana-agent-kit-plugin-blockchainiq",
+  "version": "0.1.0",
+  "description": "Solana Agent Kit plugin that buys Blockchain IQ market data over x402 (USDC on Base), with a pinned payee, per-call and session spend caps, settlement receipts, and an event-aware trade execution-window planner.",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc --noEmit && node --import tsx --test test/*.test.ts",
+    "catalog": "tsx scripts/catalog.ts",
+    "paid-call": "tsx scripts/paid-call.ts",
+    "paid-call:env": "node --env-file=.env --import tsx scripts/paid-call.ts",
+    "verify-receipt": "tsx scripts/verify-receipt.ts",
+    "example": "tsx examples/trade-gate.ts"
+  },
+  "keywords": [
+    "solana-agent-kit",
+    "x402",
+    "blockchain-iq",
+    "usdc",
+    "base",
+    "agent",
+    "plugin"
+  ],
+  "dependencies": {
+    "@x402/core": "^2.34.0",
+    "@x402/evm": "^2.34.0",
+    "viem": "^2.58.15",
+    "zod": "^3.25.76"
+  },
+  "peerDependencies": {
+    "solana-agent-kit": "^2.0.10"
+  },
+  "devDependencies": {
+    "@solana/web3.js": "^1.99.0",
+    "@types/node": "^22.20.8",
+    "solana-agent-kit": "^2.0.10",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tidelit4/solana-agent-kit-plugin-blockchainiq.git"
+  }
+}
