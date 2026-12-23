@@ -33,7 +33,7 @@ Check it yourself without paying anything: `npm run verify-receipt -- 0x5ce6683e
 
 ## Quick start: one paid call in five minutes
 
-You need Node 20.6+ and a Base wallet holding a few cents of USDC. Use a dedicated low-balance wallet,
+You need Node 22+ (Solana Agent Kit v2 requires it) and a Base wallet holding a few cents of USDC. Use a dedicated low-balance wallet,
 not your main one. No ETH is needed for gas: x402 payments are gasless signatures (EIP-3009), and the
 facilitator submits them on-chain.
 
